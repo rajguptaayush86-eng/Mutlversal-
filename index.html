@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060b">
+<title>My Multiverse Portal</title>
+
+<style>
+:root{
+  --bg:#05060b;
+  --panel:#0b1020d9;
+  --text:#f7f8ff;
+  --muted:#aab0c5;
+  --line:#ffffff20;
+  --accent:#7c5cff;
+  --cyan:#19d9ff;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+
+body{
+  overflow-x:hidden;
+}
+
+button,
+input,
+textarea,
+select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
+
+/* BACKGROUND */
+
+#background{
+  position:fixed;
+  inset:0;
+  z-index:-5;
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      color-mix(in srgb,var(--accent) 45%,transparent),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 15%,
+      #19d9ff30,
+      transparent 28%
+    ),
+    #05060b;
+}
+
+#backgroundVideo{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+  opacity:.42;
+  z-index:-4;
+}
+
+#shade{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+  background:
+    linear-gradient(
+      180deg,
+      #0004,
+      #000b
+    );
+}
+
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+}
+
+/* APP */
+
+.app{
+  width:min(1450px,100%);
+  margin:auto;
+  padding:18px;
+}
+
+/* HEADER */
+
+header{
+  position:sticky;
+  top:12px;
+  z-index:20;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+
+  padding:13px 15px;
+
+  border:1px solid var(--line);
+  border-radius:20px;
+
+  background:#0b1020c9;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 25px 80px #0007;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+
+  font-weight:900;
+  letter-spacing:.08em;
+}
+
+.logo{
+  width:44px;
+  height:44px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--accent),
+      var(--cyan)
+    );
+
+  box-shadow:
+    0 0 30px color-mix(
+      in srgb,
+      var(--accent) 50%,
+      transparent
+    );
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+/* BUTTONS */
+
+.btn{
+  border:1px solid var(--line);
+  border-radius:12px;
+
+  padding:10px 15px;
+
+  color:var(--text);
+  background:#ffffff0b;
+
+  font-weight:750;
+
+  transition:
+    transform .2s ease,
+    background .2s ease,
+    border-color .2s ease;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  background:#ffffff16;
+}
+
+.primary{
+  border:0;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--accent),
+      var(--cyan)
+    );
+}
+
+.danger{
+  color:#ff9ca9;
+  background:#ff405a14;
+}
+
+/* MAIN */
+
+main{
+  padding:55px 0 100px;
+}
+
+.hero{
+  display:grid;
+  grid-template-columns:1.35fr .65fr;
+  gap:18px;
+}
+
+.panel{
+  border:1px solid var(--line);
+  background:var(--panel);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+
+  box-shadow:
+    0 30px 100px #0007;
+}
+
+.heroBox{
+  min-height:390px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  padding:clamp(28px,6vw,75px);
+
+  border-radius:28px;
+}
+
+.kicker{
+  color:var(--cyan);
+
+  font-size:11px;
+  font-weight:900;
+
+  letter-spacing:.2em;
+}
+
+.hero h1{
+  margin:15px 0;
+
+  font-size:
+    clamp(
+      44px,
+      7vw,
+      95px
+    );
+
+  line-height:.95;
+  letter-spacing:-.065em;
+}
+
+.hero p{
+  max-width:800px;
+
+  color:var(--muted);
+
+  font-size:17px;
+  line-height:1.7;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+
+  border-radius:28px;
+  overflow:hidden;
+}
+
+.stat{
+  min-height:150px;
+
+  padding:24px;
+
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.stat b{
+  display:block;
+  margin-bottom:7px;
+  font-size:30px;
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* TOOLBAR */
+
+.toolbar{
+  display:flex;
+  gap:10px;
+  margin:28px 0 18px;
+}
+
+.search{
+  flex:1;
+}
+
+input,
+textarea,
+select{
+  width:100%;
+
+  border:1px solid var(--line);
+  border-radius:12px;
+
+  padding:12px;
+
+  color:var(--text);
+  background:#ffffff09;
+
+  outline:none;
+}
+
+textarea{
+  resize:vertical;
+}
+
+select option{
+  background:#0b1020;
+}
+
+/* UNIVERSE GRID */
+
+.grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(260px,1fr)
+    );
+
+  gap:17px;
+}
+
+.card{
+  min-height:340px;
+
+  display:flex;
+  flex-direction:column;
+
+  overflow:hidden;
+
+  border:1px solid var(--line);
+  border-radius:22px;
+
+  background:#0b1020d9;
+
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+
+  box-shadow:
+    0 25px 80px #0007;
+
+  transition:
+    transform .3s ease,
+    border-color .3s ease;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  border-color:#ffffff35;
+}
+
+.cover{
+  height:190px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  background:
+    radial-gradient(
+      circle at 25% 20%,
+      #7c5cff99,
+      transparent 35%
+    ),
+    #101426;
+
+  background-position:center;
+  background-size:cover;
+}
+
+.cover img,
+.cover video{
+  width:100%;
+  height:100%;
+
+  display:block;
+
+  object-fit:cover;
+}
+
+.tag{
+  position:absolute;
+
+  top:11px;
+  left:11px;
+
+  padding:6px 9px;
+
+  border-radius:999px;
+
+  background:#0009;
+
+  font-size:10px;
+  font-weight:900;
+
+  letter-spacing:.08em;
+}
+
+.body{
+  flex:1;
+
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+
+  padding:17px;
+}
+
+.body h3{
+  margin:0;
+
+  font-size:21px;
+}
+
+.body p{
+  margin:0;
+
+  color:var(--muted);
+
+  font-size:13px;
+  line-height:1.55;
+}
+
+.creator{
+  color:#ffffff66;
+  font-size:12px;
+}
+
+.cardActions{
+  display:flex;
+  gap:7px;
+
+  margin-top:auto;
+}
+
+.empty{
+  grid-column:1/-1;
+
+  padding:70px 20px;
+
+  text-align:center;
+
+  color:var(--muted);
+
+  border:1px dashed var(--line);
+  border-radius:20px;
+}
+
+/* MODAL */
+
+.modal{
+  position:fixed;
+  inset:0;
+
+  z-index:100;
+
+  display:none;
+  place-items:center;
+
+  padding:16px;
+
+  background:#000c;
+}
+
+.modal.open{
+  display:grid;
+}
+
+.dialog{
+  width:min(850px,100%);
+  max-height:93vh;
+
+  overflow:auto;
+
+  padding:23px;
+
+  border:1px solid var(--line);
+  border-radius:24px;
+
+  background:#0b1020;
+
+  box-shadow:
+    0 40px 120px #000;
+}
+
+.dialog h2{
+  margin-top:0;
+}
+
+.form{
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:15px;
+}
+
+.field{
+  display:grid;
+  gap:7px;
+}
+
+.full{
+  grid-column:1/-1;
+}
+
+.help{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.preview{
+  min-height:160px;
+
+  overflow:hidden;
+
+  border:1px solid var(--line);
+  border-radius:14px;
+
+  background:
+    radial-gradient(
+      circle,
+      #ffffff08,
+      transparent
+    );
+  background-position:center;
+  background-size:cover;
+}
+
+.preview img,
+.preview video{
+  width:100%;
+  height:160px;
+
+  display:block;
+
+  object-fit:cover;
+}
+
+.closeRow{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+
+  margin-top:22px;
+}
+
+/* TOAST */
+
+#toast{
+  position:fixed;
+
+  left:50%;
+  bottom:22px;
+
+  z-index:300;
+
+  transform:
+    translate(-50%,25px);
+
+  opacity:0;
+
+  padding:12px 16px;
+
+  border:1px solid var(--line);
+  border-radius:13px;
+
+  background:#12182b;
+
+  transition:
+    opacity .2s ease,
+    transform .2s ease;
+
+  pointer-events:none;
+}
+
+#toast.show{
+  opacity:1;
+
+  transform:
+    translate(-50%,0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  .form{
+    grid-template-columns:1fr;
+  }
+
+  .full{
+    grid-column:auto;
+  }
+}
+
+@media(max-width:600px){
+
+  .app{
+    padding:10px;
+  }
+
+  header{
+    position:relative;
+    top:0;
+
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .actions{
+    width:100%;
+  }
+
+  .actions .btn{
+    flex:1;
+  }
+
+  .toolbar{
+    flex-direction:column;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  .cardActions{
+    flex-direction:column;
+  }
+
+  .hero h1{
+    font-size:
+      clamp(
+        42px,
+        15vw,
+        70px
+      );
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  *,
+  *::before,
+  *::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="background"></div>
+<video id="backgroundVideo" muted loop playsinline></video>
+<div id="shade"></div>
+<canvas id="stars"></canvas>
+
+<div class="app">
+
+<header>
+
+  <div class="brand">
+    <div class="logo">✦</div>
+    <span id="brandName">
+      MY MULTIVERSE
+    </span>
+  </div>
+
+  <div class="actions">
+
+    <button
+      class="btn"
+      id="customizeBtn">
+      Customize Portal
+    </button>
+
+    <button
+      class="btn primary"
+      id="addUniverseBtn">
+      ＋ Add Universe
+    </button>
+
+  </div>
+
+</header>
+
+
+<main>
+
+<section class="hero">
+
+  <div class="heroBox panel">
+
+    <div class="kicker">
+      YOUR PERSONAL MULTIVERSE
+    </div>
+
+    <h1 id="heroTitle">
+      Every world.<br>
+      One portal.
+    </h1>
+
+    <p id="heroDescription">
+      Add your other websites as separate universes.
+      Paste a website URL, customize its appearance,
+      save it permanently on this device, and open it
+      whenever you want.
+    </p>
+
+    <div class="actions">
+
+      <button
+        class="btn primary"
+        id="heroAddBtn">
+        Create a Universe
+      </button>
+
+      <button
+        class="btn"
+        id="exportBtn">
+        Export
+      </button>
+
+      <button
+        class="btn"
+        id="importBtn">
+        Import
+      </button>
+
+      <input
+        id="importFile"
+        type="file"
+        accept="application/json"
+        hidden>
+
+    </div>
+
+  </div>
+
+
+  <div class="stats panel">
+
+    <div class="stat">
+      <b id="universeCount">0</b>
+      <span>Saved Universes</span>
+    </div>
+
+    <div class="stat">
+      <b>∞</b>
+      <span>Until device storage is reached</span>
+    </div>
+
+    <div class="stat">
+      <b>LOCAL</b>
+      <span>Saved in your browser</span>
+    </div>
+
+    <div class="stat">
+      <b id="lastAdded">—</b>
+      <span>Last Added</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<div class="toolbar">
+
+  <input
+    class="search"
+    id="search"
+    placeholder="Search your universes...">
+
+  <select id="filter">
+
+    <option value="all">
+      All Universes
+    </option>
+
+    <option value="external">
+      Websites
+    </option>
+
+    <option value="internal">
+      Local Universes
+    </option>
+
+  </select>
+
+  <button
+    class="btn"
+    id="clearSearch">
+    Clear
+  </button>
+
+</div>
+
+
+<section
+  id="universeGrid"
+  class="grid">
+</section>
+
+</main>
+
+</div>
+
+
+<!-- ADD / EDIT UNIVERSE -->
+
+<div
+  class="modal"
+  id="universeModal">
+
+<div class="dialog">
+
+<h2 id="universeModalTitle">
+  Add Universe
+</h2>
+
+<p class="help">
+  Paste the link of any website you created elsewhere.
+  The website itself is not copied into this portal.
+  Instead, this universe stores its URL. When you tap
+  Open Universe, that website opens in a new tab.
+</p>
+
+
+<div class="form">
+
+<div class="field">
+
+<label for="universeName">
+Universe Name
+</label>
+
+<input
+  id="universeName"
+  placeholder="My Galaxy">
+
+</div>
+
+
+<div class="field">
+
+<label for="universeUrl">
+Website URL
+</label>
+
+<input
+  id="universeUrl"
+  placeholder="https://example.com">
+
+</div>
+
+
+<div class="field full">
+
+<label for="universeDescription">
+Description
+</label>
+
+<textarea
+  id="universeDescription"
+  rows="3"
+  placeholder="Describe this universe..."></textarea>
+
+</div>
+
+
+<div class="field">
+
+<label for="universeCreator">
+Creator
+</label>
+
+<input
+  id="universeCreator"
+  placeholder="Your name">
+
+</div>
+
+
+<div class="field">
+
+<label for="universeAccent">
+Universe Accent
+</label>
+
+<input
+  id="universeAccent"
+  type="color"
+  value="#7c5cff"
+  style="height:46px;padding:4px">
+
+</div>
+
+
+<div class="field full">
+
+<label for="universeMedia">
+Universe Image / Video
+</label>
+
+<input
+  id="universeMedia"
+  type="file"
+  accept="image/*,video/*"
+  capture="environment">
+
+<div class="help">
+  Choose an image or video from your gallery/files.
+  On compatible phones, the camera option may also appear.
+  The selected media is saved locally.
+</div>
+
+<div
+  class="preview"
+  id="universePreview">
+</div>
+
+</div>
+
+</div>
+
+
+<div class="closeRow">
+
+<button
+  class="btn"
+  id="cancelUniverse">
+  Cancel
+</button>
+
+<button
+  class="btn primary"
+  id="saveUniverse">
+  Save Universe
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- CUSTOMIZE PORTAL -->
+
+<div
+  class="modal"
+  id="portalModal">
+
+<div class="dialog">
+
+<h2>
+  Customize Portal
+</h2>
+
+<p class="help">
+  These settings affect the main Multiverse Portal.
+  Everything is saved on this device.
+</p>
+
+
+<div class="form">
+
+<div class="field">
+
+<label for="portalName">
+Portal Name
+</label>
+
+<input id="portalName">
+
+</div>
+
+
+<div class="field">
+
+<label for="portalAccent">
+Portal Accent
+</label>
+
+<input
+  id="portalAccent"
+  type="color"
+  style="height:46px;padding:4px">
+
+</div>
+
+
+<div class="field full">
+
+<label for="portalTitle">
+Main Title
+</label>
+
+<input id="portalTitle">
+
+</div>
+
+
+<div class="field full">
+
+<label for="portalDescription">
+Main Description
+</label>
+
+<textarea
+  id="portalDescription"
+  rows="4"></textarea>
+
+</div>
+
+
+<div class="field full">
+
+<label for="portalMedia">
+Portal Background Image / Video
+</label>
+
+<input
+  id="portalMedia"
+  type="file"
+  accept="image/*,video/*"
+  capture="environment">
+
+<div class="preview" id="portalPreview"></div>
+
+</div>
+
+</div>
+
+
+<div class="closeRow">
+
+<button
+  class="btn danger"
+  id="resetPortal">
+  Reset Portal
+</button>
+
+<button
+  class="btn"
+  id="cancelPortal">
+  Cancel
+</button>
+
+<button
+  class="btn primary"
+  id="savePortal">
+  Save Changes
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<div id="toast"></div>
+
+
+<script>
+
+/* =========================================================
+   MULTIVERSE STORAGE
+========================================================= */
+
+const DATABASE_NAME =
+  "MY_MULTIVERSE_PORTAL";
+
+const DATABASE_VERSION = 1;
+
+let database;
+
+let universes = [];
+
+let editingUniverseId = null;
+
+let selectedUniverseMedia = null;
+
+let selectedPortalMedia = null;
+
+
+/* =========================================================
+   SHORT DOM HELPER
+========================================================= */
+
+const $ =
+  selector =>
+  document.querySelector(selector);
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function toast(message){
+
+  const element =
+    $("#toast");
+
+  element.textContent =
+    message;
+
+  element.classList.add("show");
+
+  clearTimeout(
+    window.toastTimer
+  );
+
+  window.toastTimer =
+    setTimeout(
+      () =>
+        element.classList.remove("show"),
+      2400
+    );
+}
+
+
+/* =========================================================
+   INDEXEDDB
+========================================================= */
+
+function requestPromise(request){
+
+  return new Promise(
+    (resolve,reject)=>{
+
+      request.onsuccess =
+        () =>
+          resolve(
+            request.result
+          );
+
+      request.onerror =
+        () =>
+          reject(
+            request.error
+          );
+
+    }
+  );
+
+}
+
+
+async function openDatabase(){
+
+  database =
+    await new Promise(
+      (resolve,reject)=>{
+
+        const request =
+          indexedDB.open(
+            DATABASE_NAME,
+            DATABASE_VERSION
+          );
+
+        request.onupgradeneeded =
+          event => {
+
+            const db =
+              event.target.result;
+
+            if(
+              !db.objectStoreNames.contains(
+                "universes"
+              )
+            ){
+
+              db.createObjectStore(
+                "universes",
+                {
+                  keyPath:"id"
+                }
+              );
+
+            }
+
+            if(
+              !db.objectStoreNames.contains(
+                "media"
+              )
+            ){
+
+              db.createObjectStore(
+                "media",
+                {
+                  keyPath:"id"
+                }
+              );
+
+            }
+
+            if(
+              !db.objectStoreNames.contains(
+                "settings"
+              )
+            ){
+
+              db.createObjectStore(
+                "settings",
+                {
+                  keyPath:"key"
+                }
+              );
+
+            }
+
+          };
+
+        request.onsuccess =
+          () =>
+            resolve(
+              request.result
+            );
+
+        request.onerror =
+          () =>
+            reject(
+              request.error
+            );
+
+      }
+    );
+
+}
+
+
+function objectStore(
+  name,
+  mode="readonly"
+){
+
+  return database
+    .transaction(
+      name,
+      mode
+    )
+    .objectStore(name);
+
+}
+
+
+async function getAll(
+  name
+){
+
+  return requestPromise(
+    objectStore(name)
+      .getAll()
+  );
+
+}
+
+
+async function getItem(
+  name,
+  key
+){
+
+  return requestPromise(
+    objectStore(name)
+      .get(key)
+  );
+
+}
+
+
+async function putItem(
+  name,
+  value
+){
+
+  return requestPromise(
+    objectStore(
+      name,
+      "readwrite"
+    ).put(value)
+  );
+
+}
+
+
+async function deleteItem(
+  name,
+  key
+){
+
+  return requestPromise(
+    objectStore(
+      name,
+      "readwrite"
+    ).delete(key)
+  );
+
+}
+
+
+/* =========================================================
+   FILE STORAGE
+========================================================= */
+
+async function saveMedia(
+  file
+){
+
+  if(!file){
+    return null;
+  }
+
+  const id =
+    crypto.randomUUID();
+
+  await putItem(
+    "media",
+    {
+      id,
+      blob:file,
+      type:file.type,
+      name:file.name
+    }
+  );
+
+  return id;
+
+}
+
+
+async function getMediaURL(
+  id
+){
+
+  if(!id){
+    return "";
+  }
+
+  const media =
+    await getItem(
+      "media",
+      id
+    );
+
+  if(!media){
+    return "";
+  }
+
+  return URL.createObjectURL(
+    media.blob
+  );
+
+}
+
+
+/* =========================================================
+   DEFAULT SETTINGS
+========================================================= */
+
+const DEFAULT_SETTINGS = {
+
+  portalName:
+    "MY MULTIVERSE",
+
+  title:
+    "Every world. One portal.",
+
+  description:
+    "Add your other websites as separate universes. Paste a website URL, customize its appearance, save it permanently on this device, and open it whenever you want.",
+
+  accent:
+    "#7c5cff",
+
+  backgroundMedia:
+    null,
+
+  backgroundType:
+    ""
+
+};
+
+
+async function getSettings(){
+
+  const saved =
+    await getItem(
+      "settings",
+      "portal"
+    );
+
+  return saved?.value ||
+    {
+      ...DEFAULT_SETTINGS
+    };
+
+}
+
+
+async function saveSettings(
+  settings
+){
+
+  await putItem(
+    "settings",
+    {
+      key:"portal",
+      value:settings
+    }
+  );
+
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(
+  value
+){
+
+  return String(
+    value ?? ""
+  ).replace(
+    /[&<>"']/g,
+    character => {
+
+      const map = {
+
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+
+      };
+
+      return map[
+        character
+      ];
+
+    }
+  );
+
+}
+
+
+/* =========================================================
+   URL VALIDATION
+========================================================= */
+
+function cleanURL(
+  value
+){
+
+  let url =
+    String(
+      value || ""
+    ).trim();
+
+  if(!url){
+    return "";
+  }
+
+  if(
+    !/^https?:\/\//i.test(url)
+  ){
+
+    url =
+      "https://" +
+      url;
+
+  }
+
+  try{
+
+    const parsed =
+      new URL(url);
+
+    if(
+      parsed.protocol !==
+        "https:" &&
+      parsed.protocol !==
+        "http:"
+    ){
+
+      return "";
+
+    }
+
+    return parsed.href;
+
+  }catch{
+
+    return "";
+
+  }
+
+}
+
+
+/* =========================================================
+   RENDER UNIVERSES
+========================================================= */
+
+async function renderUniverses(){
+
+  const query =
+    $("#search")
+   
